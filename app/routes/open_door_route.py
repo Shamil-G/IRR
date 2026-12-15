@@ -157,7 +157,7 @@ async def view_form_open_door_post(
     participants: str = Form(...),
     smi: str = Form(...),
     event_place: str = Form(...),
-    refer: str = Form(...),
+    refer: str = Form(""),
 ):
     message=''
     form = {
