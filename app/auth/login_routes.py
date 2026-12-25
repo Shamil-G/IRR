@@ -107,14 +107,16 @@ async def login_submit(
     # Связь проверили - теперь проверим а получили ли мы запрашиваемый объект для регистрации
     resp_json = resp.json()
     if resp_json.get("status") != 200:
+        # Причина отказа от SSO: пароль просрочен, учётка заблокирована и т.п.
+        info = resp_json.get("mess") or "Неверна Фамилия (или ИИН) или пароль"
         log.info(
-            f"LOGIN_PAGE. POST. USER {username} not registered"
+            f"LOGIN_PAGE. POST. USER {username} not registered: {info}"
         )
         return request.app.state.templates.TemplateResponse(
             "login.html",
             {"request": request, 
              "user": None,
-             "info": "Неверна Фамилия (или ИИН) или пароль",
+             "info": info,
              **ctx,
              'username': username
             },
